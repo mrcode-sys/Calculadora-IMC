@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC</title>
+    <script>
+        function calculo(){
+            var pes = document.getElementById("pes").value
+            var alt = document.getElementById("alt").value
+            var val = pes / (alt * alt)
+            var valA = val.toFixed(2)
+            if (val < 18.4){
+                alert("Valor "+valA+". Abaixo do peso.")
+            } else if (valA < 25.90){
+                alert("Valor "+valA+". Normal")
+            } else if (valA < 27.4){
+                alert("Valor "+valA+". Pouco acima do peso")
+            } else if (valA < 32.4){
+                alert("Valor "+valA+". Acima do peso")
+            } else{
+                alert("Valor "+valA+". Obesidade")
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora IMC</h1>
+        <form action="" name="calc" id="form">
+            <input type="text" placeholder="altura em metros" id="alt" required><br>
+            <input type="text" placeholder="peso em quilos" id="pes" required><br>
+            <button onclick="calculo()">Calcular</button>
+        </form>
+    </div>
+</body>
+</html>
